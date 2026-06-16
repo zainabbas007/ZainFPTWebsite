@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Truths — Balancing the Indigenous Narrative</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --ink:       #1a1410;
+      --bone:      #f5f0e8;
+      --ochre:     #c8822a;
+      --moss:      #3d5a3e;
+      --clay:      #a85c3a;
+      --ash:       #8a8278;
+      --divider:   #d9d0c0;
+      --card-bg:   #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bone);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Signature element: split background — left moss, right clay, meeting in center */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        var(--moss) 0%,
+        var(--moss) 42%,
+        var(--bone) 42%,
+        var(--bone) 58%,
+        var(--clay) 58%,
+        var(--clay) 100%
+      );
+      opacity: 0.12;
+      z-index: 0;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--ochre);
+    }
+
+    .hero-question {
+      font-size: 1rem;
+      color: var(--ash);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
+
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .hero-scroll:hover { color: var(--ochre); border-color: var(--ochre); }
+
+    /* ── Section base ── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-label.truth  { color: var(--clay); }
+    .section-label.beauty { color: var(--moss); }
+    .section-label.voices { color: var(--ochre); }
+    .section-label.forward { color: var(--ash); }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      color: var(--ash);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--divider);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Truth panels ── */
+    .truth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .truth-card {
+      background: var(--card-bg);
+      border-left: 3px solid var(--clay);
+      padding: 1.8rem;
+      border-radius: 2px;
+    }
+
+    .truth-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .truth-card p {
+      font-size: 0.9rem;
+      color: var(--ash);
+      line-height: 1.65;
+    }
+
+    .truth-card .source {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    /* ── Beauty gallery ── */
+    .beauty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .beauty-card {
+      background: var(--card-bg);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+
+    .beauty-card-img {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #e8dfc8, #d5c9b0);
+    }
+
+    .beauty-card-body {
+      padding: 1.4rem;
+    }
+
+    .beauty-card-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .beauty-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .beauty-card p {
+      font-size: 0.88rem;
+      color: var(--ash);
+      line-height: 1.6;
+    }
+
+    /* ── Voices ── */
+    .voices-section {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 5rem 2rem;
+    }
+
+    .voices-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .voices-section .section-label { color: var(--ochre); }
+    .voices-section .section-heading { color: var(--bone); }
+    .voices-section .section-intro { color: #9a9288; }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .quote-block {
+      border-top: 1px solid #3a3530;
+      padding-top: 1.5rem;
+    }
+
+    .quote-block blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--bone);
+      margin-bottom: 1rem;
+    }
+
+    .quote-block cite {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      font-style: normal;
+    }
+
+    /* ── Forward ── */
+    .forward-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .forward-grid { grid-template-columns: 1fr; }
+    }
+
+    .forward-text p {
+      color: var(--ash);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .org-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .org-list li {
+      border: 1px solid var(--divider);
+      border-radius: 2px;
+      padding: 1rem 1.2rem;
+      background: var(--card-bg);
+    }
+
+    .org-list li strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .org-list li span {
+      font-size: 0.8rem;
+      color: var(--ash);
+    }
+
+    /* ── About ── */
+    .about-section {
+      background: var(--moss);
+      color: var(--bone);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .about-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .about-section .section-label { color: rgba(245,240,232,0.5); margin-bottom: 1rem; }
+
+    .about-section p {
+      font-size: 0.95rem;
+      color: rgba(245,240,232,0.8);
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ash);
+      border-top: 1px solid var(--divider);
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 3.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-logo" href="#hero">Two Truths</a>
+    <ul class="nav-links">
+      <li><a href="#truth">Truth</a></li>
+      <li><a href="#beauty">Brilliance</a></li>
+      <li><a href="#voices">Voices</a></li>
+      <li><a href="#forward">Forward</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">A Digital Gallery</p>
+      <h1>Two Truths:<br><em>Holding Both Sides</em><br>of the Indigenous Narrative</h1>
+      <p class="hero-question">
+        "How do we balance the Indigenous narrative to ensure that there is a focus on
+        Indigenous beauty and brilliance as well as the truth of trauma and oppression?"
+      </p>
+      <a class="hero-scroll" href="#truth">Begin the gallery ↓</a>
+    </div>
+  </div>
+
+  <!-- Truth & History -->
+  <section id="truth">
+    <p class="section-label truth reveal">Part One</p>
+    <h2 class="section-heading reveal">Truth & History</h2>
+    <p class="section-intro reveal">
+      A complete picture of Indigenous experience requires honest acknowledgment
+      of the trauma caused by colonization. These are not distant events — their effects
+      continue to shape Indigenous communities today.
+    </p>
+
+    <div class="truth-grid">
+      <div class="truth-card reveal">
+        <h3>Residential Schools</h3>
+        <p>
+          From the 1870s to 1996, over 150,000 Indigenous children were forcibly removed
+          from their families and placed in government-funded, church-run schools.
+          Children were forbidden from speaking their languages or practising their cultures.
+          The legacy of trauma continues across generations.
+        </p>
+        <span class="source">Source: National Centre for Truth and Reconciliation</span>
+      </div>
+
+      <div class="truth-card reveal">
+        <h3>The 60s Scoop</h3>
+        <p>
+          From the 1960s through the 1980s, thousands of Indigenous children were taken
+          from their families and placed with non-Indigenous families — often without
+          the knowledge or consent of parents. Many lost their languages, cultures, and
+          connections to community.
+        </p>
+        <span class="source">Source: First Nations University of Canada</span>
+      </div>
+
+      <div class="truth-card reveal">
+        <h3>Missing & Murdered Indigenous Women</h3>
+        <p>
+          Indigenous women and girls face disproportionate rates of violence in Canada.
+          The National Inquiry into MMIWG concluded in 2019 that these deaths and
+          disappearances constitute a genocide — a finding that demands ongoing attention
+          and action.
+        </p>
+        <span class="source">Source: National Inquiry into MMIWG, 2019</span>
+      </div>
+
+      <div class="truth-card reveal">
+        <h3>Ongoing Dispossession</h3>
+        <p>
+          Land rights, clean water access, and self-determination remain unresolved for
+          many Indigenous communities. Over 30 First Nations communities still have
+          long-term drinking water advisories. These are not historical problems — they
+          are present-day realities.
+        </p>
+        <span class="source">Source: Government of Canada, Indigenous Services</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Beauty & Brilliance -->
+  <section id="beauty">
+    <p class="section-label beauty reveal">Part Two</p>
+    <h2 class="section-heading reveal">Beauty & Brilliance</h2>
+    <p class="section-intro reveal">
+      Indigenous cultures, languages, and knowledge systems represent some of humanity's
+      richest traditions. This gallery celebrates the creativity, resilience, and
+      ongoing contributions of Indigenous Peoples across Turtle Island.
+    </p>
+
+    <div class="beauty-grid">
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">🎨</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Visual Art</p>
+          <h3>Norval Morrisseau</h3>
+          <p>
+            Known as the "Picasso of the North," Morrisseau (Anishinaabe) founded the
+            Woodland School of Art — a vibrant, symbolic style that draws on Ojibwe
+            spiritual teachings and has influenced generations of Indigenous artists.
+          </p>
+        </div>
+      </div>
+
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">📖</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Literature</p>
+          <h3>Tomson Highway</h3>
+          <p>
+            A Cree playwright and novelist whose work — including <em>The Rez Sisters</em> —
+            brought Indigenous voices to the centre of Canadian theatre, blending humour,
+            grief, and the enduring power of Cree language and story.
+          </p>
+        </div>
+      </div>
+
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">🎵</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Music</p>
+          <h3>Buffy Sainte-Marie</h3>
+          <p>
+            A Cree singer-songwriter and activist whose decades of work spans folk, protest
+            music, and pop. A Juno Hall of Fame inductee, she has used her platform to
+            advocate for Indigenous rights and education for over 60 years.
+          </p>
+        </div>
+      </div>
+
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">🌿</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Land & Knowledge</p>
+          <h3>Traditional Ecological Knowledge</h3>
+          <p>
+            Indigenous knowledge systems developed over thousands of years offer deep
+            understanding of land, biodiversity, and sustainability. Scientists increasingly
+            recognize TEK as essential to addressing climate change and environmental
+            stewardship.
+          </p>
+        </div>
+      </div>
+
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">⚖️</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Leadership</p>
+          <h3>Autumn Peltier</h3>
+          <p>
+            A water activist from Wiikwemkoong Unceded Territory who began advocating for
+            clean water at age 8. She has addressed the United Nations and been nominated
+            for the International Children's Peace Prize — a voice of brilliance and
+            moral clarity.
+          </p>
+        </div>
+      </div>
+
+      <div class="beauty-card reveal">
+        <div class="beauty-card-img">🏛️</div>
+        <div class="beauty-card-body">
+          <p class="beauty-card-tag">Language</p>
+          <h3>Language Revitalization</h3>
+          <p>
+            Over 70 distinct Indigenous languages are spoken across Canada. Communities
+            are leading powerful language revitalization movements — because language
+            carries worldview, story, and identity that cannot be translated away.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices (dark section) -->
+  <div class="voices-section" id="voices">
+    <div class="voices-inner">
+      <p class="section-label voices reveal">Part Three</p>
+      <h2 class="section-heading reveal">In Their Own Words</h2>
+      <p class="section-intro reveal">
+        The most important part of any balanced narrative is letting Indigenous people
+        speak for themselves. These are voices that must be centred — not translated,
+        not summarized, not spoken over.
+      </p>
+
+      <div class="quotes-grid">
+        <div class="quote-block reveal">
+          <blockquote>
+            "We need to be the ones telling our own stories. When others tell them for us,
+            something essential is always lost."
+          </blockquote>
+          <cite>— Leanne Betasamosake Simpson, Michi Saagiig Nishnaabeg scholar and author</cite>
+        </div>
+
+        <div class="quote-block reveal">
+          <blockquote>
+            "The land is not just our home. It is our relative. To protect it is not
+            environmentalism — it is family."
+          </blockquote>
+          <cite>— Robin Wall Kimmerer, Potawatomi botanist and author</cite>
+        </div>
+
+        <div class="quote-block reveal">
+          <blockquote>
+            "We have survived everything that was thrown at us. That survival is not
+            just endurance — it is brilliance."
+          </blockquote>
+          <cite>— Wab Kinew, Anishinaabe leader and author of <em>The Reason You Walk</em></cite>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Moving Forward -->
+  <section id="forward">
+    <p class="section-label forward reveal">Part Four</p>
+    <h2 class="section-heading reveal">Moving Forward</h2>
+    <p class="section-intro reveal">
+      Balancing the narrative is not enough on its own. As settlers, we have a
+      responsibility to act — not speak for, but stand alongside.
+    </p>
+
+    <div class="forward-grid">
+      <div class="forward-text reveal">
+        <p>
+          The Truth and Reconciliation Commission's 94 Calls to Action provide a
+          concrete roadmap for how institutions, governments, and individuals can
+          repair the relationship between Indigenous and non-Indigenous peoples.
+        </p>
+        <p>
+          UNDRIP — the United Nations Declaration on the Rights of Indigenous Peoples —
+          affirms Indigenous peoples' rights to self-determination, land, language,
+          and culture. Canada adopted it into law in 2021.
+        </p>
+        <p>
+          Reconciliation is not a moment — it is an ongoing practice. It begins with
+          listening, learning, and refusing to look away from the full truth.
+        </p>
+      </div>
+
+      <ul class="org-list reveal">
+        <li>
+          <strong>National Centre for Truth and Reconciliation</strong>
+          <span>nctr.ca — Archives, survivor testimonies, and reconciliation resources</span>
+        </li>
+        <li>
+          <strong>First Nations University of Canada</strong>
+          <span>fnuniv.ca — Indigenous-led higher education and cultural programs</span>
+        </li>
+        <li>
+          <strong>Indspire</strong>
+          <span>indspire.ca — Scholarships and education support for Indigenous youth</span>
+        </li>
+        <li>
+          <strong>Native Women's Association of Canada</strong>
+          <span>nwac.ca — Advocacy for Indigenous women, girls, and 2-Spirit people</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About / Settler Positioning -->
+  <div class="about-section" id="about">
+    <div class="about-inner">
+      <p class="section-label">About This Gallery</p>
+      <p>
+        This gallery was created by Zain Abbas at Craig Kielburger, as part of a
+        Final Performance Task for a course on Indigenous Literature and Perspectives.
+      </p>
+      <p>
+        We do not identify as Indigenous. We position ourselves as settlers, one half
+        of the treaty relationship, and recognize that this gallery cannot and should
+        not replace Indigenous voices. Its purpose is to direct attention toward them.
+      </p>
+      <p>
+        We are grateful to the Indigenous scholars, artists, and community members whose
+        work and words informed this project. Any proceeds from this project would be
+        directed to Indspire, supporting Indigenous youth in education.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Two Truths: Balancing the Indigenous Narrative &nbsp;·&nbsp; NBE3U Final Performance Task &nbsp;·&nbsp; 2026</p>
+  </footer>
+
+  <!-- Scroll reveal script -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
